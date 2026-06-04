@@ -20,12 +20,21 @@ RUN dotnet publish src/OrderManager.Api/OrderManager.Api.csproj \
 
 # ---- Stage 3: Runtime ----
 FROM mcr.microsoft.com/dotnet/aspnet:8.0 AS runtime
+
+RUN groupadd --gid 1001 appgroup && \
+    useradd --uid 1001 --gid appgroup --shell /bin/false --create-home appuser
+
 WORKDIR /app
 
-COPY --from=api-build /app/publish ./
-COPY --from=client-build /app/client-app/dist/ordermanager-client/browser ./wwwroot
+COPY --from=api-build --chown=appuser:appgroup /app/publish ./
+COPY --from=client-build --chown=appuser:appgroup /app/client-app/dist/ordermanager-client/browser ./wwwroot
+
+USER appuser
 
 ENV ASPNETCORE_URLS=http://+:8080
 EXPOSE 8080
+
+HEALTHCHECK --interval=30s --timeout=5s --start-period=10s --retries=3 \
+    CMD curl -f http://localhost:8080/swagger/v1/swagger.json || exit 1
 
 ENTRYPOINT ["dotnet", "OrderManager.Api.dll"]
