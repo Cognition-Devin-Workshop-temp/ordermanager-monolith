@@ -1,0 +1,32 @@
+name: Generate Changelog
+
+on:
+  push:
+    branches: [main]
+
+permissions:
+  contents: write
+
+jobs:
+  changelog:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Generate changelog from conventional commits
+        id: changelog
+        uses: TriPSs/conventional-changelog-action@v5
+        with:
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+          output-file: CHANGELOG.md
+          skip-version-file: "true"
+          skip-commit: "false"
+          git-message: "chore(release): update CHANGELOG.md"
+          preset: angular
+
+      - name: Push changes
+        if: steps.changelog.outputs.skipped == 'false'
+        run: git push
