@@ -1,0 +1,218 @@
+@use '@angular/material' as mat;
+
+@include mat.core();
+
+// OdysseyONE palette derived from Figma design
+$navy-palette: (
+  50: #e3e8ef,
+  100: #b9c5d7,
+  200: #8b9fbd,
+  300: #5d79a3,
+  400: #3a5c8f,
+  500: #17407b,
+  600: #143a73,
+  700: #113268,
+  800: #0d2a5e,
+  900: #1b2a4a,
+  A100: #7ea3ff,
+  A200: #4b80ff,
+  A400: #185dff,
+  A700: #004efe,
+  contrast: (
+    50: rgba(0,0,0,.87),
+    100: rgba(0,0,0,.87),
+    200: rgba(0,0,0,.87),
+    300: #fff,
+    400: #fff,
+    500: #fff,
+    600: #fff,
+    700: #fff,
+    800: #fff,
+    900: #fff,
+    A100: rgba(0,0,0,.87),
+    A200: #fff,
+    A400: #fff,
+    A700: #fff,
+  )
+);
+
+$client-app-primary: mat.define-palette($navy-palette, 900);
+$client-app-accent: mat.define-palette(mat.$blue-palette, 700, 500, 900);
+$client-app-warn: mat.define-palette(mat.$red-palette);
+
+$client-app-theme: mat.define-light-theme((
+  color: (
+    primary: $client-app-primary,
+    accent: $client-app-accent,
+    warn: $client-app-warn,
+  ),
+  typography: mat.define-typography-config(
+    $font-family: '"Inter", "Roboto", "Helvetica Neue", sans-serif',
+  ),
+  density: -1
+));
+
+@include mat.all-component-themes($client-app-theme);
+
+// ─── Design Tokens from Figma ───────────────────────────────────────────────
+
+:root {
+  // Colors
+  --color-primary: #1b2a4a;
+  --color-primary-light: #2c3e6b;
+  --color-accent: #1565c0;
+  --color-accent-light: #1e88e5;
+  --color-bg: #f5f6fa;
+  --color-surface: #ffffff;
+  --color-sidebar-bg: #f8f9fa;
+  --color-border: #e0e0e0;
+  --color-border-light: #f0f0f0;
+  --color-text-primary: #333333;
+  --color-text-secondary: #757575;
+  --color-text-hint: #9e9e9e;
+
+  // Status
+  --color-status-active: #4caf50;
+  --color-status-active-bg: #e8f5e9;
+  --color-status-pending: #ff9800;
+  --color-status-pending-bg: #fff3e0;
+  --color-status-locked: #7b1fa2;
+  --color-status-locked-bg: #f3e5f5;
+  --color-status-suspended: #f44336;
+  --color-status-suspended-bg: #ffebee;
+  --color-status-inactive: #9e9e9e;
+  --color-status-inactive-bg: #f5f5f5;
+
+  // Spacing (4px base grid from Figma)
+  --spacing-xs: 4px;
+  --spacing-sm: 8px;
+  --spacing-md: 16px;
+  --spacing-lg: 24px;
+  --spacing-xl: 32px;
+  --spacing-2xl: 48px;
+
+  // Radius
+  --radius-sm: 4px;
+  --radius-md: 8px;
+  --radius-lg: 12px;
+  --radius-full: 50%;
+
+  // Shadows
+  --shadow-sm: 0 1px 3px rgba(0,0,0,.08);
+  --shadow-md: 0 2px 8px rgba(0,0,0,.1);
+  --shadow-lg: 0 4px 16px rgba(0,0,0,.12);
+
+  // Sidebar
+  --sidebar-width: 56px;
+  --topbar-height: 56px;
+}
+
+// ─── Global Styles ──────────────────────────────────────────────────────────
+
+html, body {
+  height: 100%;
+  margin: 0;
+  font-family: 'Inter', 'Roboto', 'Helvetica Neue', sans-serif;
+  background: var(--color-bg);
+  color: var(--color-text-primary);
+  -webkit-font-smoothing: antialiased;
+}
+
+// ─── Scrollbar Styling ──────────────────────────────────────────────────────
+
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: #c0c0c0;
+  border-radius: 3px;
+}
+
+// ─── Status Badge Utilities ─────────────────────────────────────────────────
+
+.status-badge {
+  display: inline-block;
+  padding: 2px 12px;
+  border-radius: 12px;
+  font-size: 12px;
+  font-weight: 500;
+  line-height: 20px;
+  text-align: center;
+  white-space: nowrap;
+
+  &.active {
+    background: var(--color-status-active-bg);
+    color: #2e7d32;
+  }
+  &.pending {
+    background: var(--color-status-pending-bg);
+    color: #e65100;
+  }
+  &.locked {
+    background: var(--color-status-locked-bg);
+    color: var(--color-status-locked);
+  }
+  &.suspended {
+    background: var(--color-status-suspended-bg);
+    color: #c62828;
+  }
+  &.inactive, &.deleted {
+    background: var(--color-status-inactive-bg);
+    color: var(--color-status-inactive);
+  }
+  &.shipped {
+    background: #e3f2fd;
+    color: #1565c0;
+  }
+  &.delivered {
+    background: var(--color-status-active-bg);
+    color: #2e7d32;
+  }
+  &.cancelled {
+    background: var(--color-status-suspended-bg);
+    color: #c62828;
+  }
+}
+
+// ─── Card / Paper ───────────────────────────────────────────────────────────
+
+.card {
+  background: var(--color-surface);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-sm);
+  border: 1px solid var(--color-border-light);
+}
+
+// ─── Angular Material Overrides ─────────────────────────────────────────────
+
+.mat-mdc-table {
+  background: transparent !important;
+}
+
+.mat-mdc-header-cell {
+  font-weight: 600 !important;
+  color: var(--color-text-secondary) !important;
+  font-size: 13px !important;
+}
+
+.mat-mdc-row:hover {
+  background: #f8f9fc !important;
+}
+
+.mat-mdc-paginator {
+  background: transparent !important;
+}
+
+.mat-mdc-form-field {
+  width: 100%;
+}
+
+.mat-mdc-tab-group {
+  .mat-mdc-tab-header {
+    border-bottom: 1px solid var(--color-border);
+  }
+}
