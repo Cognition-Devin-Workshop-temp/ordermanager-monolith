@@ -1,0 +1,13 @@
+**/.git
+**/.gitignore
+**/node_modules
+**/bin
+**/obj
+**/.vs
+**/.vscode
+**/CHANGELOG.md
+**/RELEASING.md
+**/LICENSE
+**/*.md
+!README.md
+.github/
