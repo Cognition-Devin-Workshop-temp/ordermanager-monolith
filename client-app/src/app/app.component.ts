@@ -3,7 +3,6 @@ import { CommonModule } from '@angular/common';
 import { RouterOutlet, RouterLink, RouterLinkActive } from '@angular/router';
 import { MatIconModule } from '@angular/material/icon';
 import { MatTooltipModule } from '@angular/material/tooltip';
-import { MatBadgeModule } from '@angular/material/badge';
 import { MatMenuModule } from '@angular/material/menu';
 import { MatButtonModule } from '@angular/material/button';
 
@@ -17,7 +16,6 @@ import { MatButtonModule } from '@angular/material/button';
     RouterLinkActive,
     MatIconModule,
     MatTooltipModule,
-    MatBadgeModule,
     MatMenuModule,
     MatButtonModule,
   ],
@@ -31,19 +29,9 @@ import { MatButtonModule } from '@angular/material/button';
         <span class="topbar-brand">OrderManager</span>
       </div>
 
-      <div class="topbar-search">
-        <div class="search-wrapper">
-          <span class="search-prefix">All</span>
-          <mat-icon class="search-divider-icon">expand_more</mat-icon>
-          <input type="text" placeholder="Search" class="search-input" />
-          <mat-icon class="search-clear">close</mat-icon>
-        </div>
-      </div>
+      <div class="topbar-spacer"></div>
 
       <div class="topbar-right">
-        <button mat-icon-button [matBadge]="6" matBadgeColor="warn" matBadgeSize="small">
-          <mat-icon>notifications_none</mat-icon>
-        </button>
         <div class="user-profile" [matMenuTriggerFor]="userMenu">
           <div class="user-avatar">JJ</div>
           <div class="user-info">
@@ -137,55 +125,7 @@ import { MatButtonModule } from '@angular/material/button';
       font-weight: 600;
       letter-spacing: .5px;
     }
-
-
-    .topbar-search {
-      flex: 1;
-      display: flex;
-      justify-content: center;
-      padding: 0 24px;
-    }
-    .search-wrapper {
-      display: flex;
-      align-items: center;
-      background: rgba(255,255,255,.12);
-      border: 1px solid rgba(255,255,255,.2);
-      border-radius: 6px;
-      padding: 0 12px;
-      height: 36px;
-      width: 100%;
-      max-width: 480px;
-      transition: background .2s;
-    }
-    .search-wrapper:focus-within {
-      background: rgba(255,255,255,.2);
-      border-color: rgba(255,255,255,.4);
-    }
-    .search-prefix {
-      font-size: 13px;
-      font-weight: 500;
-      padding-right: 4px;
-      opacity: .8;
-    }
-    .search-divider-icon {
-      font-size: 18px;
-      opacity: .6;
-      margin-right: 8px;
-    }
-    .search-input {
-      flex: 1;
-      background: none;
-      border: none;
-      outline: none;
-      color: #fff;
-      font-size: 14px;
-    }
-    .search-input::placeholder { color: rgba(255,255,255,.5); }
-    .search-clear {
-      font-size: 18px;
-      opacity: .5;
-      cursor: pointer;
-    }
+    .topbar-spacer { flex: 1; }
 
     .topbar-right {
       display: flex;
