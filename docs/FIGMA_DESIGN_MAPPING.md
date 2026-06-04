@@ -19,7 +19,7 @@
 
 ### Mapping Notes
 
-The Figma design is titled "OdysseyONE" and centered on **User Management**. For the OrderManager application, the design patterns were **adapted** to the order management domain:
+The Figma design is centered on **User Management**. For the OrderManager application, the design patterns were **adapted** to the order management domain:
 
 - **User Management table** → **Order Management table** (same layout: filters, checkbox selection, status badges, pagination, action menus)
 - **User Profile form** → **Order Detail view** (same layout: breadcrumb, tabs, avatar area, two-column form fields, footer actions)
@@ -82,7 +82,7 @@ Based on a 4px grid system:
 ### Top Navigation Bar
 - Dark navy background (`#1b2a4a`)
 - Hamburger menu toggle (expands/collapses sidebar)
-- "OdysseyONE" brand text
+- "OrderManager" brand text
 - Search bar with "All" category dropdown
 - Notification bell with badge count
 - User avatar with name, role, and dropdown menu

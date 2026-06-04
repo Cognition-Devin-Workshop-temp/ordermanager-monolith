@@ -28,9 +28,7 @@ import { MatButtonModule } from '@angular/material/button';
         <button class="topbar-menu-btn" (click)="sidebarExpanded = !sidebarExpanded">
           <mat-icon>menu</mat-icon>
         </button>
-        <span class="topbar-brand">
-          <span class="brand-odyssey">Odyssey</span><span class="brand-one">ONE</span>
-        </span>
+        <span class="topbar-brand">OrderManager</span>
       </div>
 
       <div class="topbar-search">
@@ -47,9 +45,9 @@ import { MatButtonModule } from '@angular/material/button';
           <mat-icon>notifications_none</mat-icon>
         </button>
         <div class="user-profile" [matMenuTriggerFor]="userMenu">
-          <div class="user-avatar">AC</div>
+          <div class="user-avatar">JJ</div>
           <div class="user-info">
-            <span class="user-name">Amy Cook</span>
+            <span class="user-name">James John</span>
             <span class="user-role">Admin</span>
           </div>
           <mat-icon class="user-chevron">expand_more</mat-icon>
@@ -139,8 +137,7 @@ import { MatButtonModule } from '@angular/material/button';
       font-weight: 600;
       letter-spacing: .5px;
     }
-    .brand-odyssey { font-weight: 400; opacity: .9; }
-    .brand-one { font-weight: 700; }
+
 
     .topbar-search {
       flex: 1;
